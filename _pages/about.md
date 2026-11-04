@@ -155,12 +155,14 @@ My recent research interests lie in:
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image' style="transition: transform 0.3s ease; cursor: pointer; position: relative; z-index: 10;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"><div><div class="badge">EMNLP 2026</div><a href="https://nkcs.iops.ai/wp-content/uploads/2026/08/PAGE.pdf"><img src='images/page.png' alt="PAGE progress-aware reinforcement learning framework" width="100%"></a></div></div>
+<div class='paper-box'><div class='paper-box-image' style="transition: transform 0.3s ease; cursor: pointer; position: relative; z-index: 10;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"><div><div class="badge">EMNLP 2026</div><a href="{{ '/assets/papers/2026/11/PAGE.pdf' | relative_url }}"><img src='images/page.png' alt="PAGE progress-aware reinforcement learning framework" width="100%"></a></div></div>
 <div class='paper-box-text' markdown="1">
 
-[PAGE: Progress-Aware Reinforcement Learning with Hierarchical Advantage for Long-Horizon GUI Agents](https://nkcs.iops.ai/wp-content/uploads/2026/08/PAGE.pdf)
+[PAGE: Progress-Aware Reinforcement Learning with Hierarchical Advantage for Long-Horizon GUI Agents]({{ '/assets/papers/2026/11/PAGE.pdf' | relative_url }})
 
 Qingliang Zhang, Yongqian Sun, Yuanhong Cai, Xiaohui Nie, Jiaju Wang, **Yu Luo**, et al.
+
+*PDF updated: November 2026.*
 
 - PAGE is a progress-aware reinforcement learning framework for long-horizon GUI agents that replaces sparse outcome feedback with automatically constructed progress rewards and combines inter-rollout and subtask-level advantages for fine-grained credit assignment. With an 8B vision-language model, PAGE achieves a 79.3% average success rate across three long-horizon GUI scenarios, outperforming the GRPO baseline by 16.0 percentage points.
 
@@ -363,8 +365,8 @@ Binpeng Shi, **Yu Luo**, Jingya Wang, Yongxin Zhao, et al.
 - *2026.06*: "Graph of States: Solving Abductive Tasks with Large Language Models", AITIME Community, [Link](https://www.bilibili.com/video/BV1zLL96dELo/?share_source=copy_web&vd_source=46fea0c86812502b4bd703eca52de309&t=2193&sessionid=)
 
 # ⛪ Services
-ICML26 (Gold Reviewer)
-EMNLP26 (Reviewer)
+- ICML26 (Gold Reviewer)
+- ARR (Reviewer): EMNLP (May 2026 cycle); NAACL and COLING (October 2026 cycle).
 
 # Visitors
 
