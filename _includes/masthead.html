@@ -1,6 +1,16 @@
 <div class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
+      {% if page.body_class == "editorial-home-body" %}
+      <nav class="hp-topnav" aria-label="Primary navigation">
+        <a class="hp-topnav__brand" target="_self" href="{{ '/' | relative_url }}#about-me">Yu Luo</a>
+        <ul class="hp-topnav__links">
+          {% for link in site.data.navigation.main %}
+            <li><a target="_self" href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+      {% else %}
       <nav id="site-nav" class="greedy-nav">
         <button><div class="navicon"></div></button>
         <ul class="visible-links">
@@ -11,6 +21,7 @@
         </ul>
         <ul class="hidden-links hidden"></ul>
       </nav>
+      {% endif %}
     </div>
   </div>
 </div>

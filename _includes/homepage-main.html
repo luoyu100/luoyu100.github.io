@@ -12,21 +12,18 @@
       <a class="hp-map__card" href="#thread-{{ thread.id }}" target="_self" data-thread-jump="{{ thread.id }}">
         <div class="hp-map__top">
           <span class="hp-map__index">THREAD {{ thread.index }}</span>
-          <span class="hp-map__arrow" aria-hidden="true">&#8599;</span>
+          <span class="hp-map__arrow" aria-hidden="true">&#8595;</span>
         </div>
         <h2 class="hp-map__title">{{ thread.short_title }}</h2>
-        <div class="hp-map__chain" aria-label="Progression in {{ thread.short_title }}">
+        <ol class="hp-map__steps" aria-label="Progression in {{ thread.short_title }}">
           {% for node in thread.nodes %}
-          <span class="hp-map__node">
+          <li class="hp-map__step">
             <span class="hp-map__dot" aria-hidden="true"></span>
             <span class="hp-map__node-name">{{ node.label }}</span>
             <small class="hp-map__node-meta">{{ node.meta }}</small>
-          </span>
-          {% unless forloop.last %}
-          <span class="hp-map__connector" aria-hidden="true"></span>
-          {% endunless %}
+          </li>
           {% endfor %}
-        </div>
+        </ol>
       </a>
       {% endfor %}
     </div>

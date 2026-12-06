@@ -94,7 +94,7 @@
   });
 
   /* 5. Masthead Active Section Spy */
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.masthead .visible-links a'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.masthead .hp-topnav__links a'));
   var trackedIds = [
     { id: 'about-me', match: '#about-me' },
     { id: 'news', match: '#-news' },
@@ -107,14 +107,13 @@
     var activeMatch = '#about-me';
     trackedIds.forEach(function (item) {
       var el = document.getElementById(item.id);
-      if (el && el.offsetTop <= threshold) {
+      if (el && el.getBoundingClientRect().top + window.scrollY <= threshold) {
         activeMatch = item.match;
       }
     });
     navLinks.forEach(function (a) {
       var href = a.getAttribute('href') || '';
-      var isHome = a.parentElement && a.parentElement.classList.contains('masthead__menu-home-item');
-      a.classList.toggle('is-current', !isHome && href.indexOf(activeMatch) !== -1);
+      a.classList.toggle('is-current', href.indexOf(activeMatch) !== -1);
     });
   }
   window.addEventListener('scroll', updateActiveNav, { passive: true });

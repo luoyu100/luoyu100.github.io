@@ -7,8 +7,8 @@ excerpt: ""
 author_profile: true
 geo_person: true
 body_class: "editorial-home-body"
-page_stylesheet: "/assets/css/homepage.css?v=20261206a"
-page_script: "/assets/js/homepage.js?v=20261206a"
+page_stylesheet: "/assets/css/homepage.css?v=20261206b"
+page_script: "/assets/js/homepage.js?v=20261206b"
 redirect_from:
   - /about/
   - /about.html
