@@ -16,7 +16,7 @@
   {% assign thumb_href = title_href %}
   {% assign thumb_target = "_blank" %}
 {% endif %}
-<article class="hp-paper hp-paper--{{ p.tier }}{% if p.representative %} hp-paper--lead{% endif %}" id="paper-{{ p.id }}" data-paper-id="{{ p.id }}" data-first-author="{% if p.first_author %}true{% else %}false{% endif %}" data-representative="{% if p.representative %}true{% else %}false{% endif %}" data-status="{{ p.status }}">
+<article class="hp-paper hp-paper--{{ p.tier }}{% if p.representative %} hp-paper--lead{% endif %}" id="paper-{{ p.id }}" data-paper-id="{{ p.id }}" data-representative="{% if p.representative %}true{% else %}false{% endif %}" data-status="{{ p.status }}">
   <a class="hp-paper__media" href="{{ thumb_href }}" target="{{ thumb_target }}"{% if thumb_target == '_blank' %} rel="noopener"{% endif %} tabindex="-1" aria-hidden="true">
     <img src="{{ p.image | relative_url }}" alt="{{ p.image_alt }}" loading="lazy" decoding="async">
   </a>
@@ -24,7 +24,6 @@
     <div class="hp-paper__meta">
       <span class="hp-venue hp-venue--{{ p.status }}">{{ p.venue }}</span>
       {% if p.representative %}<span class="hp-rep-badge">&#10022; Representative</span>{% endif %}
-      {% if p.role %}<span class="hp-role">{{ p.role }}</span>{% endif %}
     </div>
     <h4 class="hp-paper__title">
       <a href="{{ title_href }}" target="_blank" rel="noopener">{{ p.title }}</a>

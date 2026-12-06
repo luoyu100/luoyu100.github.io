@@ -18,8 +18,9 @@ const nav = loadYaml("../_data/navigation.yml");
 const about = read("../_pages/about.md");
 const mainTpl = read("../_includes/homepage-main.html");
 const cardTpl = read("../_includes/homepage-card.html");
+const homepageJs = read("../assets/js/homepage.js");
 
-test("homepage organizes 8 agent papers into 3 clusters, highlights 5 representative works, and keeps PAGE in collaborations", () => {
+test("homepage organizes 8 agent papers into 3 clusters, highlights 5 representative works, and removes author-order labels", () => {
   assert.deepEqual(
     home.threads.map(t => [t.id, t.roman, t.paper_ids]),
     [
@@ -32,20 +33,33 @@ test("homepage organizes 8 agent papers into 3 clusters, highlights 5 representa
   const repIds = home.papers.filter(p => p.representative).map(p => p.id);
   assert.deepEqual(repIds, ["toolrca", "pos", "gos", "opsagent", "trioxpert"]);
 
-  const trioxpert = home.papers.find(p => p.id === "trioxpert");
-  assert.equal(trioxpert.role, "Student 1st");
-
   const collabIds = home.papers.filter(p => p.tier === "collaboration").map(p => p.id);
   assert.deepEqual(collabIds, ["page", "why-transformers", "dynamicregress", "pipcell"]);
 
   for (const p of home.papers) {
+    assert.equal(p.role, undefined, `Unexpected author rank on ${p.id}`);
+    assert.match(p.authors, /<strong>Yu Luo<\/strong>/);
     assert.ok(p.gx > 0 && p.gx < 1 && p.gy > 0 && p.gy < 1, `Invalid galaxy coords for ${p.id}`);
   }
+
+  assert.doesNotMatch(
+    JSON.stringify(home) + mainTpl + cardTpl + homepageJs,
+    /1st Author|Student 1st|Co-authored/
+  );
 });
 
-test("homepage renders Galaxy canvas, single-column full-width experience sections with official logos, and legacy anchors", () => {
+test("homepage uses top-down full-width profile layout, Research Interests list, and draggable Galaxy", () => {
+  assert.match(about, /^author_profile:\s*false$/m);
+  assert.match(mainTpl, /class="hp-profile-header"/);
+  assert.match(mainTpl, /class="hp-interests"/);
   assert.match(mainTpl, /data-galaxy-canvas/);
-  assert.doesNotMatch(mainTpl, /hp-section__index|hp-exp-grid/);
+  assert.match(mainTpl, /data-galaxy-reset/);
+
+  assert.equal(home.hero.interests.length, 3);
+  assert.deepEqual(
+    home.hero.interests.map(i => i.topic),
+    ["Long-Horizon Agent Reasoning", "Agent Harness Engineering", "Agent Memory & Self-Evolution"]
+  );
 
   const order = ["news", "research", "experience", "educations", "honors", "talks", "services"].map(id =>
     mainTpl.indexOf(`id="${id}"`)

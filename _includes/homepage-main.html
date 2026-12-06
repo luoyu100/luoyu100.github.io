@@ -1,12 +1,56 @@
 {% assign home = site.data.homepage %}
+{% assign author = site.author %}
 <div class="hp-editorial" data-hp-root>
   <span class="hp-compat-anchor" id="about-me"></span>
   <script type="application/json" data-hp-galaxy-data>{{ home | jsonify }}</script>
 
   <header class="hp-hero hp-reveal">
-    <p class="hp-kicker">{{ home.hero.kicker }}</p>
-    <h1 class="hp-hero__title">{{ home.hero.headline_prefix }}<em>{{ home.hero.headline_accent }}</em>{{ home.hero.headline_suffix }}</h1>
+    <div class="hp-profile-header">
+      <div class="hp-profile__main">
+        <h1 class="hp-profile__name">{{ home.hero.name }} <span class="hp-profile__cn">({{ home.hero.cn_name }})</span></h1>
+        <p class="hp-profile__subtitle">
+          <span>{{ home.hero.subtitle }}</span>
+          <span class="hp-profile__dot" aria-hidden="true">·</span>
+          <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> {{ home.hero.location }}</span>
+        </p>
+        <div class="hp-profile__links" aria-label="Academic and social links">
+          <a class="hp-plink" href="mailto:{{ author.email }}">
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+            <span>Email</span>
+          </a>
+          <a class="hp-plink" href="{{ author.googlescholar }}" target="_blank" rel="noopener">
+            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+            <span>Google Scholar</span>
+          </a>
+          <a class="hp-plink" href="https://github.com/{{ author.github }}" target="_blank" rel="noopener">
+            <i class="fab fa-github" aria-hidden="true"></i>
+            <span>GitHub</span>
+          </a>
+          <a class="hp-plink" href="{{ author.orcid }}" target="_blank" rel="noopener">
+            <i class="ai ai-orcid" aria-hidden="true"></i>
+            <span>ORCID</span>
+          </a>
+          <button class="hp-plink" type="button" data-wechat="{{ author.wechat | escape }}" title="Copy WeChat ID">
+            <i class="fab fa-weixin" aria-hidden="true"></i>
+            <span aria-live="polite">WeChat</span>
+          </button>
+        </div>
+      </div>
+      <div class="hp-profile__avatar-wrap">
+        <img class="hp-profile__avatar" src="{{ author.avatar | relative_url }}" alt="{{ author.name }}" width="136" height="136" decoding="async">
+      </div>
+    </div>
+
     <p class="hp-hero__bio">{{ home.hero.bio_html }}</p>
+
+    <div class="hp-interests">
+      <h2 class="hp-interests__title">Research Interests</h2>
+      <ul class="hp-interests__list">
+        {% for item in home.hero.interests %}
+        <li><strong>{{ item.topic }}</strong> — {{ item.desc }}</li>
+        {% endfor %}
+      </ul>
+    </div>
 
     <div class="hp-galaxy" data-galaxy aria-label="Interactive research star clusters">
       <div class="hp-galaxy__topbar">
@@ -19,24 +63,31 @@
           </button>
           {% endfor %}
         </div>
-        <div class="hp-galaxy__legend" aria-hidden="true">
-          <span class="hp-galaxy__legend-item"><i class="hp-galaxy__star-flare"></i> Representative (5)</span>
-          <span class="hp-galaxy__legend-item"><i class="hp-galaxy__star-minor"></i> Co-authored (7)</span>
+        <div class="hp-galaxy__tools">
+          <div class="hp-galaxy__legend" aria-hidden="true">
+            <span class="hp-galaxy__legend-item"><i class="hp-galaxy__star-flare"></i> Representative (5)</span>
+            <span class="hp-galaxy__legend-item"><i class="hp-galaxy__star-minor"></i> Other Works (7)</span>
+            <span class="hp-galaxy__hint">Drag stars or sky</span>
+          </div>
+          <button class="hp-galaxy__reset" type="button" data-galaxy-reset title="Reset star positions and camera" hidden>
+            <i class="fas fa-undo-alt" aria-hidden="true"></i>
+            <span>Reset</span>
+          </button>
         </div>
       </div>
 
       <div class="hp-galaxy__stage" data-galaxy-stage>
-        <canvas class="hp-galaxy__canvas" data-galaxy-canvas aria-label="Interactive star map of 12 research papers"></canvas>
+        <canvas class="hp-galaxy__canvas" data-galaxy-canvas aria-label="Interactive draggable star map of 12 research papers"></canvas>
       </div>
 
       <div class="hp-galaxy__dock" data-galaxy-dock>
         <div class="hp-galaxy__dock-meta">
           <span class="hp-galaxy__dock-venue" data-dock-venue>Preprint 2026</span>
-          <span class="hp-galaxy__dock-role" data-dock-role>&#10022; Representative · 1st Author</span>
+          <span class="hp-galaxy__dock-role" data-dock-role>&#10022; Representative</span>
         </div>
         <div class="hp-galaxy__dock-body">
           <strong class="hp-galaxy__dock-title" data-dock-title>Beyond Memory: Harnessing Long-Horizon Agents with Explicit Belief States</strong>
-          <span class="hp-galaxy__dock-hook" data-dock-hook>Hover any star in the clusters above to inspect · Click a star to jump to paper</span>
+          <span class="hp-galaxy__dock-hook" data-dock-hook>Tracks explicit world-requirement progression to detect action stalls and trigger trapping-aware recovery.</span>
         </div>
         <a class="hp-galaxy__dock-jump" href="#paper-pos" target="_self" data-dock-jump>
           <span>Inspect</span>
@@ -179,7 +230,6 @@
                   <div class="hp-chrono-row__meta">
                     <span class="hp-venue hp-venue--{{ p.status }}">{{ p.venue }}</span>
                     {% if p.representative %}<span class="hp-rep-badge">&#10022; Rep</span>{% endif %}
-                    {% if p.role %}<span class="hp-role">{{ p.role }}</span>{% endif %}
                   </div>
                   <div class="hp-chrono-row__body">
                     <a class="hp-chrono-row__title" href="{{ ch_href }}" target="_blank" rel="noopener">{{ p.title }}</a>
@@ -342,15 +392,15 @@
       <span class="hp-colophon__meta">Nankai University · Open to research collaboration on LLM agents</span>
     </div>
     <div class="hp-colophon__actions">
-      <button class="hp-btn hp-btn--ghost" type="button" data-copy-value="{{ site.author.email }}" data-copy-default="Email">
+      <button class="hp-btn hp-btn--ghost" type="button" data-copy-value="{{ author.email }}" data-copy-default="Email">
         <i class="fas fa-envelope" aria-hidden="true"></i>
         <span data-copy-label>Email</span>
       </button>
-      <button class="hp-btn hp-btn--ghost" type="button" data-copy-value="{{ site.author.wechat }}" data-copy-default="WeChat">
+      <button class="hp-btn hp-btn--ghost" type="button" data-copy-value="{{ author.wechat }}" data-copy-default="WeChat">
         <i class="fab fa-weixin" aria-hidden="true"></i>
         <span data-copy-label>WeChat</span>
       </button>
-      <a class="hp-btn hp-btn--ghost" href="{{ site.author.googlescholar }}" target="_blank" rel="noopener">
+      <a class="hp-btn hp-btn--ghost" href="{{ author.googlescholar }}" target="_blank" rel="noopener">
         <i class="fas fa-graduation-cap" aria-hidden="true"></i>
         <span>Scholar</span>
       </a>

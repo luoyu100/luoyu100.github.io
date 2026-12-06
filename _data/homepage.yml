@@ -1,10 +1,17 @@
 hero:
-  kicker: "PH.D. STUDENT · NANKAI UNIVERSITY"
-  headline_prefix: "Building reliable LLM agents with "
-  headline_accent: "explicit belief states"
-  headline_suffix: ", calibrated tools, and continual memory."
+  name: "Yu Luo"
+  cn_name: "罗宇"
+  subtitle: "Ph.D. Student in Software Engineering · Nankai University"
+  location: "Tianjin, China"
   bio_html: >-
-    <strong>Yu Luo (罗宇)</strong> is a 2nd-year Ph.D. student in Software Engineering at Nankai University, advised by Prof. <a href="https://nkcs.iops.ai/yongqiansun/" target="_blank" rel="noopener">Yongqian Sun</a>, and an Algorithm Engineer Intern at Alibaba Cloud mentored by Dr. <a href="https://scholar.google.com/citations?user=1aehrpYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Xidao Wen</a>. He received his B.Eng. in Software Engineering from Nankai University in 2025 and has published 10 papers at venues including <strong>ICML, EMNLP, KDD, ASE, ISSRE, and TOSEM</strong>.
+    <strong>Yu Luo (罗宇)</strong> is a 2nd-year Ph.D. student in Software Engineering at <strong>Nankai University</strong>, advised by Prof. <a href="https://nkcs.iops.ai/yongqiansun/" target="_blank" rel="noopener">Yongqian Sun</a>, and currently an Algorithm Engineer Intern at <strong>Alibaba Cloud</strong> working with Dr. <a href="https://scholar.google.com/citations?user=1aehrpYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Xidao Wen</a>. He received his B.Eng. in Software Engineering from Nankai University in 2025 and has published 10 papers at venues including <strong>ICML, EMNLP, KDD, ASE, ISSRE, and TOSEM</strong>.
+  interests:
+    - topic: "Long-Horizon Agent Reasoning"
+      desc: "Structuring explicit belief states, tracking task progression, and recovering from execution stalls in complex environments"
+    - topic: "Agent Harness Engineering"
+      desc: "Building calibrated tool interfaces and neuro-symbolic scaffolds to unlock reliable autonomous diagnosis and decision-making"
+    - topic: "Agent Memory & Self-Evolution"
+      desc: "Evolving generalizable agent intelligence via dual-memory resonance, experience consolidation, and reinforcement learning"
 
 threads:
   - id: "belief-states"
@@ -13,8 +20,8 @@ threads:
     title: "Explicit Belief States & Long-Horizon Reasoning"
     tag: "State Representation · Progress Monitoring · Stall Recovery"
     color: "#4fd1b5"
-    cx: 0.16
-    cy: 0.42
+    cx: 0.17
+    cy: 0.43
     paper_ids:
       - "pos"
       - "gos"
@@ -24,9 +31,9 @@ threads:
     short_title: "Tools & Collaboration"
     title: "Tool Interfaces & Multi-Agent Collaboration"
     tag: "Analytical Responsibility · Multimodal Evidence Coordination"
-    color: "#f2b866"
-    cx: 0.45
-    cy: 0.55
+    color: "#f4be68"
+    cx: 0.47
+    cy: 0.54
     paper_ids:
       - "toolrca"
       - "trioxpert"
@@ -37,8 +44,8 @@ threads:
     short_title: "Memory & Self-Evolution"
     title: "Agent Memory & Continual Self-Evolution"
     tag: "Cross-Memory Resonance · Policy & Experience Co-Evolution"
-    color: "#7eb0ff"
-    cx: 0.81
+    color: "#82b4ff"
+    cx: 0.80
     cy: 0.38
     paper_ids:
       - "opsagent"
@@ -50,15 +57,13 @@ papers:
     short: "ToolRCA"
     thread: "tools-collaboration"
     tier: "flagship"
-    first_author: true
     representative: true
-    role: "1st Author"
     status: "preprint"
     venue: "Preprint 2026"
     year: 2026
     sort_key: 2026102
-    gx: 0.52
-    gy: 0.36
+    gx: 0.54
+    gy: 0.34
     order_in_cluster: 3
     title: "Rethinking Tool Design for Agentic RCA: A Controlled Empirical Study"
     title_url: "https://arxiv.org/abs/2610.05009"
@@ -79,15 +84,13 @@ papers:
     short: "PoS"
     thread: "belief-states"
     tier: "flagship"
-    first_author: true
     representative: true
-    role: "1st Author"
     status: "preprint"
     venue: "Preprint 2026"
     year: 2026
     sort_key: 2026101
-    gx: 0.21
-    gy: 0.27
+    gx: 0.23
+    gy: 0.28
     order_in_cluster: 2
     title: "Beyond Memory: Harnessing Long-Horizon Agents with Explicit Belief States"
     title_url: "https://arxiv.org/abs/2610.01415"
@@ -117,15 +120,13 @@ papers:
     short: "GoS"
     thread: "belief-states"
     tier: "flagship"
-    first_author: true
     representative: true
-    role: "1st Author"
     status: "published"
     venue: "ICML 2026"
     year: 2026
     sort_key: 2026051
-    gx: 0.10
-    gy: 0.57
+    gx: 0.11
+    gy: 0.60
     order_in_cluster: 1
     title: "Graph of States: Solving Abductive Tasks with Large Language Models"
     title_url: "https://arxiv.org/abs/2603.21250"
@@ -160,15 +161,13 @@ papers:
     short: "OpsAgent"
     thread: "memory-evolution"
     tier: "flagship"
-    first_author: true
     representative: true
-    role: "1st Author"
     status: "published"
     venue: "ASE 2026"
     year: 2026
     sort_key: 2026072
     gx: 0.80
-    gy: 0.27
+    gy: 0.25
     order_in_cluster: 2
     title: "OpsAgent: An Evolving Multi-agent System for Incident Management in Microservices"
     title_url: "https://arxiv.org/abs/2510.24145"
@@ -196,15 +195,13 @@ papers:
     short: "TrioXpert"
     thread: "tools-collaboration"
     tier: "flagship"
-    first_author: false
     representative: true
-    role: "Student 1st"
     status: "published"
     venue: "ASE 2025"
     year: 2025
     sort_key: 2025092
-    gx: 0.37
-    gy: 0.72
+    gx: 0.38
+    gy: 0.74
     order_in_cluster: 1
     title: "TrioXpert: An Automated Incident Management Framework for Microservice System"
     title_url: "https://nkcs.iops.ai/wp-content/uploads/2025/10/TrioXpert1.pdf"
@@ -236,7 +233,6 @@ papers:
     short: "OpsMem"
     thread: "memory-evolution"
     tier: "core"
-    first_author: false
     representative: false
     status: "published"
     venue: "ISSRE 2026"
@@ -267,13 +263,12 @@ papers:
     short: "KRCA"
     thread: "tools-collaboration"
     tier: "core"
-    first_author: false
     representative: false
     status: "published"
     venue: "ASE 2026"
     year: 2026
     sort_key: 2026071
-    gx: 0.45
+    gx: 0.46
     gy: 0.54
     order_in_cluster: 2
     title: "KRCA: An Efficient Root Cause Analysis System in Hyper-Scale Microservice Systems via Agentic AI"
@@ -291,13 +286,12 @@ papers:
     short: "FlowXpert"
     thread: "memory-evolution"
     tier: "core"
-    first_author: false
     representative: false
     status: "published"
     venue: "KDD 2025"
     year: 2025
     sort_key: 2025051
-    gx: 0.72
+    gx: 0.71
     gy: 0.50
     order_in_cluster: 1
     title: "FlowXpert: Expertizing Troubleshooting Workflow Orchestration with Knowledge Base and Multi-Agent Coevolution"
@@ -319,14 +313,13 @@ papers:
     short: "PAGE"
     thread: "outer-belt"
     tier: "collaboration"
-    first_author: false
     representative: false
     status: "published"
     venue: "EMNLP 2026"
     year: 2026
     sort_key: 2026083
-    gx: 0.68
-    gy: 0.72
+    gx: 0.67
+    gy: 0.78
     title: "PAGE: Progress-Aware Reinforcement Learning with Hierarchical Advantage for Long-Horizon GUI Agents"
     title_url: "/assets/papers/2026/11/PAGE.pdf"
     title_local: true
@@ -346,14 +339,13 @@ papers:
     short: "Why Transformers?"
     thread: "outer-belt"
     tier: "collaboration"
-    first_author: false
     representative: false
     status: "published"
     venue: "TOSEM 2026"
     year: 2026
     sort_key: 2026081
-    gx: 0.77
-    gy: 0.76
+    gx: 0.75
+    gy: 0.83
     title: "Why Transformers? A Comprehensive Overview of Transformers in Artificial Intelligence for IT Operations"
     title_url: "https://nkcs.iops.ai/wp-content/uploads/2026/08/TOSEM26-WhyTransformer.pdf"
     authors: "Binpeng Shi, Shenglin Zhang, Jingya Wang, Bowen Hao, Minyi Shao, <strong>Yu Luo</strong>, et al."
@@ -367,14 +359,13 @@ papers:
     short: "DynamicRegress"
     thread: "outer-belt"
     tier: "collaboration"
-    first_author: false
     representative: false
     status: "published"
     venue: "ASE 2025"
     year: 2025
     sort_key: 2025091
-    gx: 0.85
-    gy: 0.71
+    gx: 0.84
+    gy: 0.80
     title: "Adaptive Performance Regression Detection via Semi-Supervised Siamese Learning"
     title_url: "https://nkcs.iops.ai/wp-content/uploads/2025/09/Mengyao__SiameseLSTM.pdf"
     authors: "Yongqian Sun, Mengyao Li, Xiao Xiong, Lei Tao, Yimin Zuo, Wenwei Gu, Shenglin Zhang*, Junhua Kuang, <strong>Yu Luo</strong>, et al."
@@ -388,14 +379,13 @@ papers:
     short: "PIPCell"
     thread: "outer-belt"
     tier: "collaboration"
-    first_author: false
     representative: false
     status: "published"
     venue: "ISSRE 2025"
     year: 2025
     sort_key: 2025081
     gx: 0.91
-    gy: 0.63
+    gy: 0.72
     title: "Predicting the Impact of Parameter Adjustments on Cellular Networks"
     title_url: "https://nkcs.iops.ai/wp-content/uploads/2025/08/PIPCell_ISSRE_CameraReady_v5.pdf"
     authors: "Yongqian Sun, Qingliang Zhang, <strong>Yu Luo</strong>, Mingjie Li*, et al."
