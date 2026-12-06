@@ -3,6 +3,10 @@
    Aligned with PoS / GoS / ToolRCA visual language & 6 UX Psychology Laws
    ========================================================================== */
 
+html:has(body.editorial-home-body) {
+  scroll-behavior: smooth;
+}
+
 body.editorial-home-body {
   --hp-bg: #ffffff;
   --hp-surface: #f7f9f8;
@@ -1294,6 +1298,10 @@ html.js .hp-reveal.is-visible {
     margin: 0;
     padding: 0;
     border: 0;
+  }
+
+  body.editorial-home-body .author__urls {
+    display: none !important;
   }
 
   body.editorial-home-body .author__urls_sm {
