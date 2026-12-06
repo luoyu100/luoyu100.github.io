@@ -1,0 +1,312 @@
+{% assign home = site.data.homepage %}
+<div class="hp-editorial" data-hp-root>
+  <span class="hp-compat-anchor" id="about-me"></span>
+
+  <header class="hp-hero hp-reveal">
+    <p class="hp-kicker">{{ home.hero.kicker }}</p>
+    <h1 class="hp-hero__title">{{ home.hero.headline_prefix }}<em>{{ home.hero.headline_accent }}</em>{{ home.hero.headline_suffix }}</h1>
+    <p class="hp-hero__bio">{{ home.hero.bio_html }}</p>
+
+    <div class="hp-map" role="navigation" aria-label="Research threads">
+      {% for thread in home.threads %}
+      <a class="hp-map__card" href="#thread-{{ thread.id }}" target="_self" data-thread-jump="{{ thread.id }}">
+        <div class="hp-map__top">
+          <span class="hp-map__index">THREAD {{ thread.index }}</span>
+          <span class="hp-map__arrow" aria-hidden="true">&#8599;</span>
+        </div>
+        <h2 class="hp-map__title">{{ thread.short_title }}</h2>
+        <div class="hp-map__chain" aria-label="Progression in {{ thread.short_title }}">
+          {% for node in thread.nodes %}
+          <span class="hp-map__node">
+            <span class="hp-map__dot" aria-hidden="true"></span>
+            <span class="hp-map__node-name">{{ node.label }}</span>
+            <small class="hp-map__node-meta">{{ node.meta }}</small>
+          </span>
+          {% unless forloop.last %}
+          <span class="hp-map__connector" aria-hidden="true"></span>
+          {% endunless %}
+          {% endfor %}
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </header>
+
+  <section class="hp-section hp-reveal" id="news" aria-labelledby="hp-news-heading">
+    <span class="hp-compat-anchor" id="-news"></span>
+    <div class="hp-section__head">
+      <div class="hp-section__heading">
+        <span class="hp-section__index">01</span>
+        <h2 class="hp-section__title" id="hp-news-heading">Selected News</h2>
+      </div>
+      {% assign archive_count = home.news | size | minus: 4 %}
+      <button class="hp-toggle-btn" type="button" data-news-toggle aria-expanded="false" aria-controls="hp-news-archive">
+        <span data-news-toggle-label>Earlier updates ({{ archive_count }})</span>
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <ul class="hp-news-list">
+      {% for item in home.news limit: 4 %}
+      <li class="hp-news-item{% if forloop.first %} is-latest{% endif %}">
+        <span class="hp-news-date">{{ item.date }}</span>
+        <span class="hp-news-text">{{ item.html }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <div class="hp-news-drawer" id="hp-news-archive" aria-hidden="true">
+      <div class="hp-news-drawer__inner">
+        <ul class="hp-news-list hp-news-list--archive">
+          {% for item in home.news offset: 4 %}
+          <li class="hp-news-item">
+            <span class="hp-news-date">{{ item.date }}</span>
+            <span class="hp-news-text">{{ item.html }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="hp-section hp-reveal" id="research" aria-labelledby="hp-research-heading" data-research-section data-active-filter="threads">
+    <span class="hp-compat-anchor" id="preprint"></span>
+    <span class="hp-compat-anchor" id="-publications"></span>
+    <div class="hp-section__head hp-section__head--wrap">
+      <div class="hp-section__heading">
+        <span class="hp-section__index">02</span>
+        <h2 class="hp-section__title" id="hp-research-heading">Research</h2>
+      </div>
+      <div class="hp-segmented" role="tablist" aria-label="Filter research view">
+        <button class="hp-seg-btn is-active" type="button" role="tab" aria-selected="true" data-research-filter="threads">By Thread</button>
+        <button class="hp-seg-btn" type="button" role="tab" aria-selected="false" data-research-filter="first-author">First-Author <small>4</small></button>
+        <button class="hp-seg-btn" type="button" role="tab" aria-selected="false" data-research-filter="chronological">Chronological <small>{{ home.papers | size }}</small></button>
+      </div>
+    </div>
+
+    <div class="hp-research-panel" id="research-panel-threads" data-panel="threads">
+      {% for thread in home.threads %}
+      <div class="hp-thread" id="thread-{{ thread.id }}" data-thread-block="{{ thread.id }}">
+        <div class="hp-thread__head">
+          <div class="hp-thread__title-wrap">
+            <span class="hp-thread__num">{{ thread.index }}</span>
+            <h3 class="hp-thread__title">{{ thread.title }}</h3>
+          </div>
+          <span class="hp-thread__tag">{{ thread.tag }}</span>
+        </div>
+        <div class="hp-thread__list">
+          {% for pid in thread.paper_ids %}
+            {% assign paper_obj = home.papers | where: "id", pid | first %}
+            {% if paper_obj %}
+              {% include homepage-card.html paper=paper_obj %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+
+      <div class="hp-thread hp-thread--collab" id="collaborations" data-collab-block>
+        <div class="hp-thread__head">
+          <div class="hp-thread__title-wrap">
+            <span class="hp-thread__num">04</span>
+            <h3 class="hp-thread__title">Selected Collaborations &amp; AIOps Foundations</h3>
+          </div>
+        </div>
+        <div class="hp-collab-list">
+          {% for p in home.papers %}
+            {% if p.tier == "collaboration" %}
+              {% if p.title_local %}
+                {% assign collab_href = p.title_url | relative_url %}
+              {% else %}
+                {% assign collab_href = p.title_url %}
+              {% endif %}
+              <article class="hp-collab-row" id="paper-{{ p.id }}" data-paper-id="{{ p.id }}" data-first-author="false">
+                <div class="hp-collab-row__venue">
+                  <span class="hp-venue hp-venue--{{ p.status }}">{{ p.venue }}</span>
+                </div>
+                <div class="hp-collab-row__main">
+                  <h4 class="hp-collab-row__title">
+                    <a href="{{ collab_href }}" target="_blank" rel="noopener">{{ p.title }}</a>
+                  </h4>
+                  <p class="hp-collab-row__authors">
+                    {{ p.authors }}{% if p.note %} <span class="hp-collab-row__note">· {{ p.note }}</span>{% endif %}
+                  </p>
+                </div>
+                <div class="hp-collab-row__actions">
+                  {% for link in p.links %}
+                    {% if link.local %}
+                      {% assign clink_href = link.url | relative_url %}
+                    {% else %}
+                      {% assign clink_href = link.url %}
+                    {% endif %}
+                    <a class="hp-btn hp-btn--ghost hp-btn--compact" href="{{ clink_href }}" target="_blank" rel="noopener">
+                      {% if link.icon %}<i class="{{ link.icon }}" aria-hidden="true"></i>{% endif %}
+                      <span>{{ link.label }}</span>
+                    </a>
+                  {% endfor %}
+                </div>
+              </article>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    {% assign chrono_papers = home.papers | sort: "sort_key" | reverse %}
+    {% assign years = "2026,2025" | split: "," %}
+    <div class="hp-research-panel hp-chrono" id="research-panel-chronological" data-panel="chronological" hidden>
+      {% for yr in years %}
+        {% assign yr_num = yr | plus: 0 %}
+        <div class="hp-chrono__group">
+          <h3 class="hp-chrono__year">{{ yr }}</h3>
+          <div class="hp-chrono__list">
+            {% for p in chrono_papers %}
+              {% if p.year == yr_num %}
+                {% if p.title_local %}
+                  {% assign ch_href = p.title_url | relative_url %}
+                {% else %}
+                  {% assign ch_href = p.title_url %}
+                {% endif %}
+                <div class="hp-chrono-row">
+                  <div class="hp-chrono-row__meta">
+                    <span class="hp-venue hp-venue--{{ p.status }}">{{ p.venue }}</span>
+                    {% if p.role %}<span class="hp-role">{{ p.role }}</span>{% endif %}
+                  </div>
+                  <div class="hp-chrono-row__body">
+                    <a class="hp-chrono-row__title" href="{{ ch_href }}" target="_blank" rel="noopener">{{ p.title }}</a>
+                    <span class="hp-chrono-row__authors">{{ p.authors }}</span>
+                  </div>
+                  <div class="hp-chrono-row__actions">
+                    {% if p.primary_action %}
+                      <a class="hp-btn hp-btn--primary hp-btn--compact" href="{{ p.primary_action.url | relative_url }}" target="_self">
+                        <span>{{ p.primary_action.label }}</span>
+                      </a>
+                    {% endif %}
+                    {% for link in p.links limit: 2 %}
+                      {% if link.internal %}
+                        {% assign chl_href = link.url | relative_url %}
+                        {% assign chl_target = "_self" %}
+                      {% elsif link.local %}
+                        {% assign chl_href = link.url | relative_url %}
+                        {% assign chl_target = "_blank" %}
+                      {% else %}
+                        {% assign chl_href = link.url %}
+                        {% assign chl_target = "_blank" %}
+                      {% endif %}
+                      <a class="hp-btn hp-btn--ghost hp-btn--compact" href="{{ chl_href }}" target="{{ chl_target }}"{% if chl_target == '_blank' %} rel="noopener"{% endif %}>
+                        <span>{{ link.label }}</span>
+                      </a>
+                    {% endfor %}
+                  </div>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="hp-section hp-reveal" id="experience" aria-labelledby="hp-exp-heading">
+    <span class="hp-compat-anchor" id="-educations"></span>
+    <span class="hp-compat-anchor" id="-internships"></span>
+    <span class="hp-compat-anchor" id="-honors-and-awards"></span>
+    <span class="hp-compat-anchor" id="-services"></span>
+    <div class="hp-section__head">
+      <div class="hp-section__heading">
+        <span class="hp-section__index">03</span>
+        <h2 class="hp-section__title" id="hp-exp-heading">Experience &amp; Service</h2>
+      </div>
+    </div>
+
+    <div class="hp-exp-grid">
+      <div class="hp-exp-block">
+        <h3 class="hp-exp-block__title">Education</h3>
+        <ul class="hp-exp-list">
+          {% for edu in home.experience.education %}
+          <li class="hp-exp-item">
+            <div class="hp-exp-item__top">
+              <strong>{{ edu.role }}</strong>
+              <span class="hp-exp-item__date">{{ edu.period }}</span>
+            </div>
+            <p class="hp-exp-item__sub">{{ edu.org }}{% if edu.detail_html %} · {{ edu.detail_html }}{% endif %}</p>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="hp-exp-block">
+        <h3 class="hp-exp-block__title">Industry Internships</h3>
+        <ul class="hp-exp-list">
+          {% for intern in home.experience.internships %}
+          <li class="hp-exp-item">
+            <div class="hp-exp-item__top">
+              <strong>{{ intern.role }}</strong>
+              <span class="hp-exp-item__date">{{ intern.period }}</span>
+            </div>
+            <p class="hp-exp-item__sub">{{ intern.org }}{% if intern.detail_html %} · {{ intern.detail_html }}{% endif %}</p>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="hp-exp-block">
+        <h3 class="hp-exp-block__title">Honors &amp; Invited Talks</h3>
+        <ul class="hp-exp-list">
+          {% for h in home.experience.honors %}
+          <li class="hp-exp-item">
+            <p class="hp-exp-item__compact"><strong class="hp-exp-stage">{{ h.stage }}</strong> {{ h.items }}</p>
+          </li>
+          {% endfor %}
+          {% for talk in home.experience.talks %}
+          <li class="hp-exp-item">
+            <div class="hp-exp-item__top">
+              <strong>Invited Talk · {{ talk.venue }}</strong>
+              <span class="hp-exp-item__date">{{ talk.period }}</span>
+            </div>
+            <p class="hp-exp-item__sub">“{{ talk.title }}” · <a href="{{ talk.url }}" target="_blank" rel="noopener">Video</a></p>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="hp-exp-block" id="services-block">
+        <h3 class="hp-exp-block__title">Academic Service</h3>
+        <ul class="hp-exp-list">
+          {% for srv in home.experience.services %}
+          <li class="hp-exp-item">
+            <div class="hp-exp-item__top">
+              <strong>{{ srv.role }}</strong>
+              {% if srv.highlight %}<span class="hp-award-pill">{{ srv.detail }}</span>{% endif %}
+            </div>
+            {% unless srv.highlight %}
+            <p class="hp-exp-item__sub">Reviewer: {{ srv.detail }}</p>
+            {% endunless %}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="hp-colophon hp-reveal" aria-label="Contact and academic links">
+    <div class="hp-colophon__info">
+      <span class="hp-colophon__name">Yu Luo (罗宇)</span>
+      <span class="hp-colophon__meta">Nankai University · Open to research collaboration on LLM agents</span>
+    </div>
+    <div class="hp-colophon__actions">
+      <button class="hp-btn hp-btn--ghost" type="button" data-copy-value="{{ site.author.email }}" data-copy-default="Email">
+        <i class="fas fa-envelope" aria-hidden="true"></i>
+        <span data-copy-label>Email</span>
+      </button>
+      <button class="hp-btn hp-btn--ghost" type="button" data-copy-value="{{ site.author.wechat }}" data-copy-default="WeChat">
+        <i class="fab fa-weixin" aria-hidden="true"></i>
+        <span data-copy-label>WeChat</span>
+      </button>
+      <a class="hp-btn hp-btn--ghost" href="{{ site.author.googlescholar }}" target="_blank" rel="noopener">
+        <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+        <span>Scholar</span>
+      </a>
+    </div>
+  </footer>
+</div>

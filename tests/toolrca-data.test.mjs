@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { compareRows, modelEffects, systemEffects, signed } from '../assets/js/src/toolrca-metrics.js';
@@ -177,21 +178,28 @@ test('public release exposes verified paper links, authors, and a copyable citat
 });
 
 test('homepage announces ToolRCA above PoS without adding a code link or changing the published count', () => {
-  const about = readFileSync(new URL('../_pages/about.md', import.meta.url), 'utf8');
-  const news = about.split('# 🔥 News')[1].split('# 🧪 Preprint')[0];
-  assert.ok(news.indexOf('2610.05009') >= 0 && news.indexOf('2610.05009') < news.indexOf('2610.01415'));
-  const preprints = about.split('# 🧪 Preprint')[1].split('# 📝 Publications')[0];
-  assert.ok(preprints.indexOf('2610.05009') < preprints.indexOf('2610.01415'));
-  const toolrca = preprints.slice(0, preprints.indexOf('2610.01415'));
-  assert.match(toolrca, /badge">Arxiv 2026/);
-  assert.match(toolrca, /study-design-thumbnail\.webp/);
-  assert.match(toolrca, /ToolRCA Figure 2:/);
-  assert.match(toolrca, /max-width: 360px/);
-  assert.doesNotMatch(toolrca, /motivation\.webp/);
-  assert.match(toolrca, /<span>Project<\/span>/);
-  assert.match(toolrca, /<span>arXiv<\/span>/);
-  assert.doesNotMatch(toolrca, /<span>Code<\/span>/);
-  assert.match(about, /He has published 10 papers/);
+  const home = JSON.parse(
+    execFileSync(
+      'ruby',
+      ['-W0', '-ryaml', '-rjson', '-e', 'puts JSON.generate(YAML.load_file(ARGV[0]))', new URL('../_data/homepage.yml', import.meta.url).pathname],
+      { encoding: 'utf8' }
+    )
+  );
+  const toolrcaNewsIdx = home.news.findIndex(item => item.html.includes('2610.05009'));
+  const posNewsIdx = home.news.findIndex(item => item.html.includes('2610.01415'));
+  assert.ok(toolrcaNewsIdx >= 0 && toolrcaNewsIdx < posNewsIdx);
+
+  const toolrca = home.papers.find(p => p.id === 'toolrca');
+  assert.ok(toolrca);
+  assert.equal(toolrca.status, 'preprint');
+  assert.equal(toolrca.venue, 'Preprint 2026');
+  assert.equal(toolrca.image, '/images/projects/toolrca/study-design-thumbnail.webp');
+  assert.match(toolrca.image_alt, /ToolRCA Figure 2:/);
+  assert.doesNotMatch(toolrca.image, /motivation\.webp/);
+  assert.equal(toolrca.primary_action.label, 'Project');
+  assert.equal(toolrca.primary_action.url, '/projects/toolrca/project/');
+  assert.deepEqual(toolrca.links.map(l => l.label), ['arXiv']);
+  assert.match(home.hero.bio_html, /has published 10 papers/);
 });
 
 test('the cover pairs three evidence-backed hooks with concrete design rules', () => {

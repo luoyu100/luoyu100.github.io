@@ -1,0 +1,69 @@
+{% assign p = include.paper %}
+{% if p.title_local %}
+  {% assign title_href = p.title_url | relative_url %}
+{% else %}
+  {% assign title_href = p.title_url %}
+{% endif %}
+{% if p.primary_action %}
+  {% if p.primary_action.internal %}
+    {% assign thumb_href = p.primary_action.url | relative_url %}
+    {% assign thumb_target = "_self" %}
+  {% else %}
+    {% assign thumb_href = p.primary_action.url %}
+    {% assign thumb_target = "_blank" %}
+  {% endif %}
+{% else %}
+  {% assign thumb_href = title_href %}
+  {% assign thumb_target = "_blank" %}
+{% endif %}
+<article class="hp-paper hp-paper--{{ p.tier }}{% if p.first_author %} hp-paper--lead{% endif %}" id="paper-{{ p.id }}" data-paper-id="{{ p.id }}" data-first-author="{% if p.first_author %}true{% else %}false{% endif %}" data-status="{{ p.status }}">
+  <a class="hp-paper__media" href="{{ thumb_href }}" target="{{ thumb_target }}"{% if thumb_target == '_blank' %} rel="noopener"{% endif %} tabindex="-1" aria-hidden="true">
+    <img src="{{ p.image | relative_url }}" alt="{{ p.image_alt }}" loading="lazy" decoding="async">
+  </a>
+  <div class="hp-paper__body">
+    <div class="hp-paper__meta">
+      <span class="hp-venue hp-venue--{{ p.status }}">{{ p.venue }}</span>
+      {% if p.role %}<span class="hp-role">{{ p.role }}</span>{% endif %}
+    </div>
+    <h4 class="hp-paper__title">
+      <a href="{{ title_href }}" target="_blank" rel="noopener">{{ p.title }}</a>
+    </h4>
+    <p class="hp-paper__authors">{{ p.authors }}</p>
+    {% if p.hook %}<p class="hp-paper__hook">{{ p.hook }}</p>{% endif %}
+    <div class="hp-paper__actions">
+      {% if p.primary_action %}
+        {% if p.primary_action.internal %}
+          {% assign primary_href = p.primary_action.url | relative_url %}
+          {% assign primary_target = "_self" %}
+        {% else %}
+          {% assign primary_href = p.primary_action.url %}
+          {% assign primary_target = "_blank" %}
+        {% endif %}
+        <a class="hp-btn hp-btn--primary" href="{{ primary_href }}" target="{{ primary_target }}"{% if primary_target == '_blank' %} rel="noopener"{% endif %}>
+          <span>{{ p.primary_action.label }}</span>
+          <i class="fas fa-arrow-right hp-btn__arrow" aria-hidden="true"></i>
+        </a>
+      {% endif %}
+      {% for link in p.links %}
+        {% if link.internal %}
+          {% assign link_href = link.url | relative_url %}
+          {% assign link_target = "_self" %}
+        {% elsif link.local %}
+          {% assign link_href = link.url | relative_url %}
+          {% assign link_target = "_blank" %}
+        {% else %}
+          {% assign link_href = link.url %}
+          {% assign link_target = "_blank" %}
+        {% endif %}
+        <a class="hp-btn hp-btn--ghost" href="{{ link_href }}" target="{{ link_target }}"{% if link_target == '_blank' %} rel="noopener"{% endif %}>
+          {% if link.svg %}
+            <img class="hp-btn__svg" src="{{ link.svg | relative_url }}" alt="" aria-hidden="true" width="15" height="15">
+          {% elsif link.icon %}
+            <i class="{{ link.icon }}" aria-hidden="true"></i>
+          {% endif %}
+          <span>{{ link.label }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</article>
