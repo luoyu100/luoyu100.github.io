@@ -381,11 +381,11 @@
         ctx.fill();
 
         if (width >= 560) {
-          var topY = Math.min.apply(null, cl.stars.map(function (s) { return s.y; })) - 24;
-          ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+          var topY = Math.min.apply(null, cl.stars.map(function (s) { return s.y; })) - 28;
+          ctx.font = '600 9.5px ui-monospace, SFMono-Regular, Menlo, monospace';
           ctx.fillStyle = 'rgba(' + cl.rgb.r + ',' + cl.rgb.g + ',' + cl.rgb.b + ',' + (dimmed ? '0.28' : '0.72') + ')';
           ctx.textAlign = 'center';
-          ctx.fillText(th.roman + ' · ' + th.short_title.toUpperCase(), nx, Math.max(18, topY));
+          ctx.fillText(th.roman + ' · ' + th.short_title.toUpperCase(), nx, Math.max(16, topY));
         }
       });
 
