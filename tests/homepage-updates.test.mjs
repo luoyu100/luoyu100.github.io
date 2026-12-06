@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 
 const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
@@ -19,39 +19,54 @@ const about = read("../_pages/about.md");
 const mainTpl = read("../_includes/homepage-main.html");
 const cardTpl = read("../_includes/homepage-card.html");
 
-test("homepage organizes 8 agent papers into 3 threads and keeps PAGE in collaborations", () => {
+test("homepage organizes 8 agent papers into 3 clusters, highlights 5 representative works, and keeps PAGE in collaborations", () => {
   assert.deepEqual(
-    home.threads.map(t => [t.id, t.paper_ids]),
+    home.threads.map(t => [t.id, t.roman, t.paper_ids]),
     [
-      ["belief-states", ["pos", "gos"]],
-      ["tools-collaboration", ["toolrca", "trioxpert", "krca"]],
-      ["memory-evolution", ["opsagent", "opsmem", "flowxpert"]]
+      ["belief-states", "CLUSTER I", ["pos", "gos"]],
+      ["tools-collaboration", "CLUSTER II", ["toolrca", "trioxpert", "krca"]],
+      ["memory-evolution", "CLUSTER III", ["opsagent", "opsmem", "flowxpert"]]
     ]
   );
+
+  const repIds = home.papers.filter(p => p.representative).map(p => p.id);
+  assert.deepEqual(repIds, ["toolrca", "pos", "gos", "opsagent", "trioxpert"]);
+
+  const trioxpert = home.papers.find(p => p.id === "trioxpert");
+  assert.equal(trioxpert.role, "Student 1st");
 
   const collabIds = home.papers.filter(p => p.tier === "collaboration").map(p => p.id);
   assert.deepEqual(collabIds, ["page", "why-transformers", "dynamicregress", "pipcell"]);
 
-  const firstAuthorIds = home.papers.filter(p => p.first_author).map(p => p.id);
-  assert.deepEqual(firstAuthorIds, ["toolrca", "pos", "gos", "opsagent"]);
+  for (const p of home.papers) {
+    assert.ok(p.gx > 0 && p.gx < 1 && p.gy > 0 && p.gy < 1, `Invalid galaxy coords for ${p.id}`);
+  }
 });
 
-test("homepage places Selected News before Research, removes Visitors widget, and preserves legacy anchors", () => {
-  const newsIdx = mainTpl.indexOf('id="news"');
-  const researchIdx = mainTpl.indexOf('id="research"');
-  const expIdx = mainTpl.indexOf('id="experience"');
-  assert.ok(newsIdx > 0 && researchIdx > newsIdx && expIdx > researchIdx);
+test("homepage renders Galaxy canvas, single-column full-width experience sections with official logos, and legacy anchors", () => {
+  assert.match(mainTpl, /data-galaxy-canvas/);
+  assert.doesNotMatch(mainTpl, /hp-section__index|hp-exp-grid/);
+
+  const order = ["news", "research", "experience", "educations", "honors", "talks", "services"].map(id =>
+    mainTpl.indexOf(`id="${id}"`)
+  );
+  for (let i = 0; i < order.length; i++) {
+    assert.ok(order[i] > 0, `Missing section index ${i}`);
+    if (i > 0) assert.ok(order[i] > order[i - 1], `Out-of-order section at ${i}`);
+  }
+
+  for (const entry of [...home.experience.education, ...home.experience.internships]) {
+    const diskUrl = new URL(`..${entry.logo}`, import.meta.url);
+    assert.ok(existsSync(diskUrl), `Missing logo file ${entry.logo}`);
+  }
 
   assert.doesNotMatch(about + mainTpl, /mapmyvisitors|# Visitors/);
 
-  for (const anchor of ["about-me", "-news", "preprint", "-publications", "-educations", "-internships", "-honors-and-awards", "-services"]) {
+  for (const anchor of ["about-me", "-news", "preprint", "-publications", "-educations", "-internships", "-honors-and-awards", "-invited-talks", "-services"]) {
     assert.match(mainTpl, new RegExp(`id="${anchor}"`));
   }
 
-  assert.deepEqual(
-    nav.main.map(item => item.title),
-    ["About", "News", "Research", "Experience"]
-  );
+  assert.deepEqual(nav.main.map(item => item.title), ["About", "News", "Research", "Experience"]);
   assert.match(cardTpl, /target="\{\{ primary_target \}\}"/);
 });
 

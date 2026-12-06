@@ -8,48 +8,38 @@ hero:
 
 threads:
   - id: "belief-states"
-    index: "01"
+    roman: "CLUSTER I"
     short_title: "Belief States & Reasoning"
     title: "Explicit Belief States & Long-Horizon Reasoning"
     tag: "State Representation · Progress Monitoring · Stall Recovery"
-    nodes:
-      - label: "GoS"
-        meta: "ICML '26"
-      - label: "PoS"
-        meta: "Preprint '26"
+    color: "#4fd1b5"
+    cx: 0.21
+    cy: 0.38
     paper_ids:
       - "pos"
       - "gos"
 
   - id: "tools-collaboration"
-    index: "02"
+    roman: "CLUSTER II"
     short_title: "Tools & Collaboration"
     title: "Tool Interfaces & Multi-Agent Collaboration"
     tag: "Analytical Responsibility · Multimodal Evidence Coordination"
-    nodes:
-      - label: "TrioXpert"
-        meta: "ASE '25"
-      - label: "KRCA"
-        meta: "ASE '26"
-      - label: "ToolRCA"
-        meta: "Preprint '26"
+    color: "#f2b866"
+    cx: 0.50
+    cy: 0.57
     paper_ids:
       - "toolrca"
       - "trioxpert"
       - "krca"
 
   - id: "memory-evolution"
-    index: "03"
+    roman: "CLUSTER III"
     short_title: "Memory & Self-Evolution"
     title: "Agent Memory & Continual Self-Evolution"
     tag: "Cross-Memory Resonance · Policy & Experience Co-Evolution"
-    nodes:
-      - label: "FlowXpert"
-        meta: "KDD '25"
-      - label: "OpsAgent"
-        meta: "ASE '26"
-      - label: "OpsMem"
-        meta: "ISSRE '26"
+    color: "#7eb0ff"
+    cx: 0.78
+    cy: 0.37
     paper_ids:
       - "opsagent"
       - "opsmem"
@@ -61,11 +51,15 @@ papers:
     thread: "tools-collaboration"
     tier: "flagship"
     first_author: true
+    representative: true
     role: "1st Author"
     status: "preprint"
     venue: "Preprint 2026"
     year: 2026
     sort_key: 2026102
+    gx: 0.57
+    gy: 0.44
+    order_in_cluster: 3
     title: "Rethinking Tool Design for Agentic RCA: A Controlled Empirical Study"
     title_url: "https://arxiv.org/abs/2610.05009"
     authors: "<strong>Yu Luo</strong>, Rongchen Gao, Zhenhui Zhou, et al."
@@ -86,11 +80,15 @@ papers:
     thread: "belief-states"
     tier: "flagship"
     first_author: true
+    representative: true
     role: "1st Author"
     status: "preprint"
     venue: "Preprint 2026"
     year: 2026
     sort_key: 2026101
+    gx: 0.27
+    gy: 0.28
+    order_in_cluster: 2
     title: "Beyond Memory: Harnessing Long-Horizon Agents with Explicit Belief States"
     title_url: "https://arxiv.org/abs/2610.01415"
     authors: "<strong>Yu Luo</strong>, Jiamin Jiang, Yimin Zuo, et al."
@@ -120,11 +118,15 @@ papers:
     thread: "belief-states"
     tier: "flagship"
     first_author: true
+    representative: true
     role: "1st Author"
     status: "published"
     venue: "ICML 2026"
     year: 2026
     sort_key: 2026051
+    gx: 0.14
+    gy: 0.50
+    order_in_cluster: 1
     title: "Graph of States: Solving Abductive Tasks with Large Language Models"
     title_url: "https://arxiv.org/abs/2603.21250"
     authors: "<strong>Yu Luo</strong>, Rongchen Gao, Lu Teng, et al."
@@ -159,11 +161,15 @@ papers:
     thread: "memory-evolution"
     tier: "flagship"
     first_author: true
+    representative: true
     role: "1st Author"
     status: "published"
     venue: "ASE 2026"
     year: 2026
     sort_key: 2026072
+    gx: 0.77
+    gy: 0.30
+    order_in_cluster: 2
     title: "OpsAgent: An Evolving Multi-agent System for Incident Management in Microservices"
     title_url: "https://arxiv.org/abs/2510.24145"
     authors: "<strong>Yu Luo</strong>, Jiamin Jiang, Jingfei Feng, et al."
@@ -186,15 +192,59 @@ papers:
         icon: "fas fa-book-open"
         internal: true
 
+  - id: "trioxpert"
+    short: "TrioXpert"
+    thread: "tools-collaboration"
+    tier: "flagship"
+    first_author: false
+    representative: true
+    role: "Student 1st"
+    status: "published"
+    venue: "ASE 2025"
+    year: 2025
+    sort_key: 2025092
+    gx: 0.40
+    gy: 0.68
+    order_in_cluster: 1
+    title: "TrioXpert: An Automated Incident Management Framework for Microservice System"
+    title_url: "https://nkcs.iops.ai/wp-content/uploads/2025/10/TrioXpert1.pdf"
+    authors: "Yongqian Sun, <strong>Yu Luo</strong>, Xidao Wen*, Yuan Yuan, et al."
+    hook: "Early agentic RCA milestone coordinating multimodal observability signals and collaborative LLM agents."
+    image: "/images/trioxpert.jpg"
+    image_alt: "TrioXpert multimodal incident management framework"
+    primary_action:
+      label: "Project"
+      url: "/projects/trioxpert/project/"
+      internal: true
+    links:
+      - label: "arXiv"
+        url: "https://arxiv.org/abs/2506.10043"
+        icon: "fas fa-file-alt"
+      - label: "Code"
+        url: "https://github.com/luoyu100/TrioXpert"
+        icon: "fas fa-code"
+      - label: "Story"
+        url: "/projects/trioxpert/"
+        icon: "fas fa-book-open"
+        internal: true
+      - label: "Slide"
+        url: "/assets/slides/industry-31-slides.pdf"
+        icon: "fas fa-file-powerpoint"
+        local: true
+
   - id: "opsmem"
     short: "OpsMem"
     thread: "memory-evolution"
     tier: "core"
     first_author: false
+    representative: false
     status: "published"
     venue: "ISSRE 2026"
     year: 2026
     sort_key: 2026082
+    gx: 0.88
+    gy: 0.44
+    order_in_cluster: 3
     title: "OpsMem: Dual-Memory Reasoning with Cross-Memory Resonance for Failure Diagnosis"
     title_url: "https://nkcs.iops.ai/wp-content/uploads/2026/08/ISSRE26-OpsMem.pdf"
     authors: "Yongqian Sun, Rongchen Gao, <strong>Yu Luo</strong>, Wenwei Gu, et al."
@@ -218,10 +268,14 @@ papers:
     thread: "tools-collaboration"
     tier: "core"
     first_author: false
+    representative: false
     status: "published"
     venue: "ASE 2026"
     year: 2026
     sort_key: 2026071
+    gx: 0.49
+    gy: 0.56
+    order_in_cluster: 2
     title: "KRCA: An Efficient Root Cause Analysis System in Hyper-Scale Microservice Systems via Agentic AI"
     title_url: "https://arxiv.org/abs/2607.01788"
     authors: "Jiamin Jiang, Jingfei Feng, <strong>Yu Luo</strong>, Qingliang Zhang, et al."
@@ -233,50 +287,19 @@ papers:
         url: "https://arxiv.org/abs/2607.01788"
         icon: "fas fa-file-alt"
 
-  - id: "trioxpert"
-    short: "TrioXpert"
-    thread: "tools-collaboration"
-    tier: "core"
-    first_author: false
-    status: "published"
-    venue: "ASE 2025"
-    year: 2025
-    sort_key: 2025092
-    title: "TrioXpert: An Automated Incident Management Framework for Microservice System"
-    title_url: "https://nkcs.iops.ai/wp-content/uploads/2025/10/TrioXpert1.pdf"
-    authors: "Yongqian Sun, <strong>Yu Luo</strong>, Xidao Wen*, Yuan Yuan, et al."
-    hook: "Coordinates multimodal observability signals and collaborative LLM agents for interpretable incident management."
-    image: "/images/trioxpert.jpg"
-    image_alt: "TrioXpert multimodal incident management framework"
-    primary_action:
-      label: "Project"
-      url: "/projects/trioxpert/project/"
-      internal: true
-    links:
-      - label: "arXiv"
-        url: "https://arxiv.org/abs/2506.10043"
-        icon: "fas fa-file-alt"
-      - label: "Code"
-        url: "https://github.com/luoyu100/TrioXpert"
-        icon: "fas fa-code"
-      - label: "Story"
-        url: "/projects/trioxpert/"
-        icon: "fas fa-book-open"
-        internal: true
-      - label: "Slide"
-        url: "/assets/slides/industry-31-slides.pdf"
-        icon: "fas fa-file-powerpoint"
-        local: true
-
   - id: "flowxpert"
     short: "FlowXpert"
     thread: "memory-evolution"
     tier: "core"
     first_author: false
+    representative: false
     status: "published"
     venue: "KDD 2025"
     year: 2025
     sort_key: 2025051
+    gx: 0.69
+    gy: 0.48
+    order_in_cluster: 1
     title: "FlowXpert: Expertizing Troubleshooting Workflow Orchestration with Knowledge Base and Multi-Agent Coevolution"
     title_url: "https://nkcs.iops.ai/wp-content/uploads/2026/01/FlowXpert-Expertizing-Troubleshooting-Workflow-Orchestration-with-Knowledge-Base-and-Multi-Agent-Coevolution.pdf"
     authors: "Binpeng Shi, <strong>Yu Luo</strong>, Jingya Wang, Yongxin Zhao, et al."
@@ -294,16 +317,21 @@ papers:
 
   - id: "page"
     short: "PAGE"
+    thread: "outer-belt"
     tier: "collaboration"
     first_author: false
+    representative: false
     status: "published"
     venue: "EMNLP 2026"
     year: 2026
     sort_key: 2026083
+    gx: 0.68
+    gy: 0.72
     title: "PAGE: Progress-Aware Reinforcement Learning with Hierarchical Advantage for Long-Horizon GUI Agents"
     title_url: "/assets/papers/2026/11/PAGE.pdf"
     title_local: true
     authors: "Qingliang Zhang, Yongqian Sun, Yuanhong Cai, Xiaohui Nie, Jiaju Wang, <strong>Yu Luo</strong>, et al."
+    hook: "Progress-aware reinforcement learning with hierarchical advantage for long-horizon GUI agents."
     note: "PDF updated: November 2026"
     links:
       - label: "PDF"
@@ -316,15 +344,20 @@ papers:
 
   - id: "why-transformers"
     short: "Why Transformers?"
+    thread: "outer-belt"
     tier: "collaboration"
     first_author: false
+    representative: false
     status: "published"
     venue: "TOSEM 2026"
     year: 2026
     sort_key: 2026081
+    gx: 0.77
+    gy: 0.76
     title: "Why Transformers? A Comprehensive Overview of Transformers in Artificial Intelligence for IT Operations"
     title_url: "https://nkcs.iops.ai/wp-content/uploads/2026/08/TOSEM26-WhyTransformer.pdf"
     authors: "Binpeng Shi, Shenglin Zhang, Jingya Wang, Bowen Hao, Minyi Shao, <strong>Yu Luo</strong>, et al."
+    hook: "Comprehensive survey of Transformer architectures, modalities, and deployment principles in AIOps."
     links:
       - label: "PDF"
         url: "https://nkcs.iops.ai/wp-content/uploads/2026/08/TOSEM26-WhyTransformer.pdf"
@@ -332,15 +365,20 @@ papers:
 
   - id: "dynamicregress"
     short: "DynamicRegress"
+    thread: "outer-belt"
     tier: "collaboration"
     first_author: false
+    representative: false
     status: "published"
     venue: "ASE 2025"
     year: 2025
     sort_key: 2025091
+    gx: 0.85
+    gy: 0.71
     title: "Adaptive Performance Regression Detection via Semi-Supervised Siamese Learning"
     title_url: "https://nkcs.iops.ai/wp-content/uploads/2025/09/Mengyao__SiameseLSTM.pdf"
     authors: "Yongqian Sun, Mengyao Li, Xiao Xiong, Lei Tao, Yimin Zuo, Wenwei Gu, Shenglin Zhang*, Junhua Kuang, <strong>Yu Luo</strong>, et al."
+    hook: "Semi-supervised Siamese LSTM for adaptive KPI performance regression detection on Huawei Cloud."
     links:
       - label: "PDF"
         url: "https://nkcs.iops.ai/wp-content/uploads/2025/09/Mengyao__SiameseLSTM.pdf"
@@ -348,15 +386,20 @@ papers:
 
   - id: "pipcell"
     short: "PIPCell"
+    thread: "outer-belt"
     tier: "collaboration"
     first_author: false
+    representative: false
     status: "published"
     venue: "ISSRE 2025"
     year: 2025
     sort_key: 2025081
+    gx: 0.91
+    gy: 0.63
     title: "Predicting the Impact of Parameter Adjustments on Cellular Networks"
     title_url: "https://nkcs.iops.ai/wp-content/uploads/2025/08/PIPCell_ISSRE_CameraReady_v5.pdf"
     authors: "Yongqian Sun, Qingliang Zhang, <strong>Yu Luo</strong>, Mingjie Li*, et al."
+    hook: "Domain-calibrated graph Transformers for predicting cellular network parameter adjustment impacts."
     links:
       - label: "PDF"
         url: "https://nkcs.iops.ai/wp-content/uploads/2025/08/PIPCell_ISSRE_CameraReady_v5.pdf"
@@ -406,34 +449,55 @@ news:
 
 experience:
   education:
-    - period: "2025.06 – Present"
+    - period: "Jun 2025 – Present"
+      active: true
+      org: "Nankai University"
       role: "Ph.D. in Software Engineering"
-      org: "Nankai University"
+      logo: "/images/logos/nankai.svg"
+      logo_class: "is-emblem"
       detail_html: 'Advisor: Prof. <a href="https://nkcs.iops.ai/yongqiansun/" target="_blank" rel="noopener">Yongqian Sun</a>'
-    - period: "2021.09 – 2025.06"
-      role: "B.Eng. in Software Engineering"
+    - period: "Sep 2021 – Jun 2025"
+      active: false
       org: "Nankai University"
+      role: "B.Eng. in Software Engineering"
+      logo: "/images/logos/nankai.svg"
+      logo_class: "is-emblem"
+
   internships:
-    - period: "2026.07 – Present"
-      role: "Algorithm Engineer Intern"
+    - period: "Jul 2026 – Present"
+      active: true
       org: "Alibaba Cloud"
-      detail_html: 'Mentor: Dr. <a href="https://scholar.google.com/citations?user=1aehrpYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Xidao Wen</a>'
-    - period: "2025.06 – 2026.01"
       role: "Algorithm Engineer Intern"
+      logo: "/images/logos/alibabacloud.svg"
+      logo_class: "is-emblem"
+      detail_html: 'Mentor: Dr. <a href="https://scholar.google.com/citations?user=1aehrpYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Xidao Wen</a>'
+    - period: "Jun 2025 – Jan 2026"
+      active: false
       org: "Lenovo"
+      role: "Algorithm Engineer Intern"
+      logo: "/images/logos/lenovo.svg"
+      logo_class: "is-wordmark"
+
+  honors:
+    - stage: "Ph.D."
+      icon: "fas fa-graduation-cap"
+      html: '🎓 First-Class Scholarship (2026), 🎓 Postgraduate Recommendation Scholarship (2025, 3/51), 🎓 Merit and Competence Scholarship (2025).'
+    - stage: "Undergraduate"
+      icon: "fas fa-award"
+      html: '📝 Distinguished Undergraduate Thesis Award (2025), 🎓 Merit and Competence Scholarship (2024), 🎓 Academic Excellence Scholarship (2023).'
+
   talks:
-    - period: "2026.06"
+    - period: "Jun 2026"
+      badge: "AITIME"
       title: "Graph of States: Solving Abductive Tasks with Large Language Models"
       venue: "AITIME Community"
       url: "https://www.bilibili.com/video/BV1zLL96dELo/?share_source=copy_web&vd_source=46fea0c86812502b4bd703eca52de309&t=2193&sessionid="
-  honors:
-    - stage: "Ph.D."
-      items: "First-Class Scholarship (2026) · Postgraduate Recommendation Scholarship (2025, 3/51) · Merit and Competence Scholarship (2025)"
-    - stage: "B.Eng."
-      items: "Distinguished Undergraduate Thesis Award (2025) · Merit and Competence Scholarship (2024) · Academic Excellence Scholarship (2023)"
+
   services:
-    - role: "ICML 2026"
+    - badge: "ICML"
+      role: "ICML 2026"
       detail: "Gold Reviewer"
       highlight: true
-    - role: "ACL Rolling Review (ARR)"
+    - badge: "ACL"
+      role: "ACL Rolling Review (ARR)"
       detail: "EMNLP (May 2026 cycle); NAACL and COLING (October 2026 cycle)"

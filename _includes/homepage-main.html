@@ -1,41 +1,55 @@
 {% assign home = site.data.homepage %}
 <div class="hp-editorial" data-hp-root>
   <span class="hp-compat-anchor" id="about-me"></span>
+  <script type="application/json" data-hp-galaxy-data>{{ home | jsonify }}</script>
 
   <header class="hp-hero hp-reveal">
     <p class="hp-kicker">{{ home.hero.kicker }}</p>
     <h1 class="hp-hero__title">{{ home.hero.headline_prefix }}<em>{{ home.hero.headline_accent }}</em>{{ home.hero.headline_suffix }}</h1>
     <p class="hp-hero__bio">{{ home.hero.bio_html }}</p>
 
-    <div class="hp-map" role="navigation" aria-label="Research threads">
-      {% for thread in home.threads %}
-      <a class="hp-map__card" href="#thread-{{ thread.id }}" target="_self" data-thread-jump="{{ thread.id }}">
-        <div class="hp-map__top">
-          <span class="hp-map__index">THREAD {{ thread.index }}</span>
-          <span class="hp-map__arrow" aria-hidden="true">&#8595;</span>
-        </div>
-        <h2 class="hp-map__title">{{ thread.short_title }}</h2>
-        <ol class="hp-map__steps" aria-label="Progression in {{ thread.short_title }}">
-          {% for node in thread.nodes %}
-          <li class="hp-map__step">
-            <span class="hp-map__dot" aria-hidden="true"></span>
-            <span class="hp-map__node-name">{{ node.label }}</span>
-            <small class="hp-map__node-meta">{{ node.meta }}</small>
-          </li>
+    <div class="hp-galaxy" data-galaxy aria-label="Interactive research star clusters">
+      <div class="hp-galaxy__topbar">
+        <div class="hp-galaxy__clusters" role="toolbar" aria-label="Highlight research cluster">
+          <button class="hp-galaxy__pill is-active" type="button" data-galaxy-cluster="all">All Stars</button>
+          {% for thread in home.threads %}
+          <button class="hp-galaxy__pill" type="button" data-galaxy-cluster="{{ thread.id }}" style="--cluster-dot: {{ thread.color }}">
+            <span class="hp-galaxy__dot" aria-hidden="true"></span>
+            <span>{{ thread.short_title }}</span>
+          </button>
           {% endfor %}
-        </ol>
-      </a>
-      {% endfor %}
+        </div>
+        <div class="hp-galaxy__legend" aria-hidden="true">
+          <span class="hp-galaxy__legend-item"><i class="hp-galaxy__star-flare"></i> Representative (5)</span>
+          <span class="hp-galaxy__legend-item"><i class="hp-galaxy__star-minor"></i> Co-authored (7)</span>
+        </div>
+      </div>
+
+      <div class="hp-galaxy__stage" data-galaxy-stage>
+        <canvas class="hp-galaxy__canvas" data-galaxy-canvas aria-label="Interactive star map of 12 research papers"></canvas>
+      </div>
+
+      <div class="hp-galaxy__dock" data-galaxy-dock>
+        <div class="hp-galaxy__dock-meta">
+          <span class="hp-galaxy__dock-venue" data-dock-venue>Preprint 2026</span>
+          <span class="hp-galaxy__dock-role" data-dock-role>&#10022; Representative · 1st Author</span>
+        </div>
+        <div class="hp-galaxy__dock-body">
+          <strong class="hp-galaxy__dock-title" data-dock-title>Beyond Memory: Harnessing Long-Horizon Agents with Explicit Belief States</strong>
+          <span class="hp-galaxy__dock-hook" data-dock-hook>Hover any star in the clusters above to inspect · Click a star to jump to paper</span>
+        </div>
+        <a class="hp-galaxy__dock-jump" href="#paper-pos" target="_self" data-dock-jump>
+          <span>Inspect</span>
+          <i class="fas fa-arrow-down" aria-hidden="true"></i>
+        </a>
+      </div>
     </div>
   </header>
 
   <section class="hp-section hp-reveal" id="news" aria-labelledby="hp-news-heading">
     <span class="hp-compat-anchor" id="-news"></span>
     <div class="hp-section__head">
-      <div class="hp-section__heading">
-        <span class="hp-section__index">01</span>
-        <h2 class="hp-section__title" id="hp-news-heading">Selected News</h2>
-      </div>
+      <h2 class="hp-section__title" id="hp-news-heading">Selected News</h2>
       {% assign archive_count = home.news | size | minus: 4 %}
       <button class="hp-toggle-btn" type="button" data-news-toggle aria-expanded="false" aria-controls="hp-news-archive">
         <span data-news-toggle-label>Earlier updates ({{ archive_count }})</span>
@@ -70,23 +84,20 @@
     <span class="hp-compat-anchor" id="preprint"></span>
     <span class="hp-compat-anchor" id="-publications"></span>
     <div class="hp-section__head hp-section__head--wrap">
-      <div class="hp-section__heading">
-        <span class="hp-section__index">02</span>
-        <h2 class="hp-section__title" id="hp-research-heading">Research</h2>
-      </div>
+      <h2 class="hp-section__title" id="hp-research-heading">Research</h2>
       <div class="hp-segmented" role="tablist" aria-label="Filter research view">
-        <button class="hp-seg-btn is-active" type="button" role="tab" aria-selected="true" data-research-filter="threads">By Thread</button>
-        <button class="hp-seg-btn" type="button" role="tab" aria-selected="false" data-research-filter="first-author">First-Author <small>4</small></button>
+        <button class="hp-seg-btn is-active" type="button" role="tab" aria-selected="true" data-research-filter="threads">By Cluster</button>
+        <button class="hp-seg-btn" type="button" role="tab" aria-selected="false" data-research-filter="representative">Representative <small>5</small></button>
         <button class="hp-seg-btn" type="button" role="tab" aria-selected="false" data-research-filter="chronological">Chronological <small>{{ home.papers | size }}</small></button>
       </div>
     </div>
 
     <div class="hp-research-panel" id="research-panel-threads" data-panel="threads">
       {% for thread in home.threads %}
-      <div class="hp-thread" id="thread-{{ thread.id }}" data-thread-block="{{ thread.id }}">
+      <div class="hp-thread" id="thread-{{ thread.id }}" data-thread-block="{{ thread.id }}" style="--thread-accent: {{ thread.color }}">
         <div class="hp-thread__head">
           <div class="hp-thread__title-wrap">
-            <span class="hp-thread__num">{{ thread.index }}</span>
+            <span class="hp-thread__pill"><i class="hp-thread__dot" aria-hidden="true"></i>{{ thread.roman }}</span>
             <h3 class="hp-thread__title">{{ thread.title }}</h3>
           </div>
           <span class="hp-thread__tag">{{ thread.tag }}</span>
@@ -105,7 +116,7 @@
       <div class="hp-thread hp-thread--collab" id="collaborations" data-collab-block>
         <div class="hp-thread__head">
           <div class="hp-thread__title-wrap">
-            <span class="hp-thread__num">04</span>
+            <span class="hp-thread__pill hp-thread__pill--muted">OUTER BELT</span>
             <h3 class="hp-thread__title">Selected Collaborations &amp; AIOps Foundations</h3>
           </div>
         </div>
@@ -117,7 +128,7 @@
               {% else %}
                 {% assign collab_href = p.title_url %}
               {% endif %}
-              <article class="hp-collab-row" id="paper-{{ p.id }}" data-paper-id="{{ p.id }}" data-first-author="false">
+              <article class="hp-collab-row" id="paper-{{ p.id }}" data-paper-id="{{ p.id }}" data-representative="false">
                 <div class="hp-collab-row__venue">
                   <span class="hp-venue hp-venue--{{ p.status }}">{{ p.venue }}</span>
                 </div>
@@ -167,6 +178,7 @@
                 <div class="hp-chrono-row">
                   <div class="hp-chrono-row__meta">
                     <span class="hp-venue hp-venue--{{ p.status }}">{{ p.venue }}</span>
+                    {% if p.representative %}<span class="hp-rep-badge">&#10022; Rep</span>{% endif %}
                     {% if p.role %}<span class="hp-role">{{ p.role }}</span>{% endif %}
                   </div>
                   <div class="hp-chrono-row__body">
@@ -204,86 +216,124 @@
     </div>
   </section>
 
-  <section class="hp-section hp-reveal" id="experience" aria-labelledby="hp-exp-heading">
-    <span class="hp-compat-anchor" id="-educations"></span>
+  <section class="hp-section hp-reveal" id="experience" aria-labelledby="hp-intern-heading">
     <span class="hp-compat-anchor" id="-internships"></span>
+    <div class="hp-section__head">
+      <h2 class="hp-section__title" id="hp-intern-heading">Internships</h2>
+    </div>
+    <ol class="hp-timeline">
+      {% for intern in home.experience.internships %}
+      <li class="hp-timeline__item{% if intern.active %} is-active{% endif %}">
+        <div class="hp-timeline__rail" aria-hidden="true">
+          <span class="hp-timeline__dot"></span>
+        </div>
+        <div class="hp-timeline__logo {{ intern.logo_class }}">
+          <img src="{{ intern.logo | relative_url }}" alt="{{ intern.org }} logo" loading="lazy" decoding="async">
+        </div>
+        <div class="hp-timeline__content">
+          <p class="hp-timeline__period">{{ intern.period }}</p>
+          <div class="hp-timeline__main">
+            <h3 class="hp-timeline__org">{{ intern.org }}</h3>
+            <p class="hp-timeline__role">{{ intern.role }}{% if intern.detail_html %} <span class="hp-timeline__sep">·</span> {{ intern.detail_html }}{% endif %}</p>
+          </div>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="hp-section hp-reveal" id="educations" aria-labelledby="hp-edu-heading">
+    <span class="hp-compat-anchor" id="-educations"></span>
+    <div class="hp-section__head">
+      <h2 class="hp-section__title" id="hp-edu-heading">Educations</h2>
+    </div>
+    <ol class="hp-timeline">
+      {% for edu in home.experience.education %}
+      <li class="hp-timeline__item{% if edu.active %} is-active{% endif %}">
+        <div class="hp-timeline__rail" aria-hidden="true">
+          <span class="hp-timeline__dot"></span>
+        </div>
+        <div class="hp-timeline__logo {{ edu.logo_class }}">
+          <img src="{{ edu.logo | relative_url }}" alt="{{ edu.org }} emblem" loading="lazy" decoding="async">
+        </div>
+        <div class="hp-timeline__content">
+          <p class="hp-timeline__period">{{ edu.period }}</p>
+          <div class="hp-timeline__main">
+            <h3 class="hp-timeline__org">{{ edu.org }}</h3>
+            <p class="hp-timeline__role">{{ edu.role }}{% if edu.detail_html %} <span class="hp-timeline__sep">·</span> {{ edu.detail_html }}{% endif %}</p>
+          </div>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="hp-section hp-reveal" id="honors" aria-labelledby="hp-honors-heading">
     <span class="hp-compat-anchor" id="-honors-and-awards"></span>
+    <div class="hp-section__head">
+      <h2 class="hp-section__title" id="hp-honors-heading">Honors and Awards</h2>
+    </div>
+    <ul class="hp-rows">
+      {% for h in home.experience.honors %}
+      <li class="hp-row-item">
+        <span class="hp-row-item__icon" aria-hidden="true"><i class="{{ h.icon }}"></i></span>
+        <div class="hp-row-item__body">
+          <span class="hp-row-item__stage">{{ h.stage }}</span>
+          <span class="hp-row-item__text">{{ h.html }}</span>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="hp-section hp-reveal" id="talks" aria-labelledby="hp-talks-heading">
+    <span class="hp-compat-anchor" id="-invited-talks"></span>
+    <div class="hp-section__head">
+      <h2 class="hp-section__title" id="hp-talks-heading">Invited Talks</h2>
+    </div>
+    <ul class="hp-rows">
+      {% for talk in home.experience.talks %}
+      <li class="hp-row-item">
+        <span class="hp-row-item__monogram" aria-hidden="true"><i class="fas fa-microphone-alt"></i></span>
+        <div class="hp-row-item__body hp-row-item__body--split">
+          <div class="hp-row-item__lead">
+            <span class="hp-row-item__date">{{ talk.period }}</span>
+            <strong class="hp-row-item__title">“{{ talk.title }}”</strong>
+            <span class="hp-row-item__venue">· {{ talk.venue }}</span>
+          </div>
+          <a class="hp-btn hp-btn--ghost hp-btn--compact" href="{{ talk.url }}" target="_blank" rel="noopener">
+            <i class="fas fa-play" aria-hidden="true"></i>
+            <span>Video</span>
+          </a>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="hp-section hp-reveal" id="services" aria-labelledby="hp-services-heading">
     <span class="hp-compat-anchor" id="-services"></span>
     <div class="hp-section__head">
-      <div class="hp-section__heading">
-        <span class="hp-section__index">03</span>
-        <h2 class="hp-section__title" id="hp-exp-heading">Experience &amp; Service</h2>
-      </div>
+      <h2 class="hp-section__title" id="hp-services-heading">Services</h2>
     </div>
-
-    <div class="hp-exp-grid">
-      <div class="hp-exp-block">
-        <h3 class="hp-exp-block__title">Education</h3>
-        <ul class="hp-exp-list">
-          {% for edu in home.experience.education %}
-          <li class="hp-exp-item">
-            <div class="hp-exp-item__top">
-              <strong>{{ edu.role }}</strong>
-              <span class="hp-exp-item__date">{{ edu.period }}</span>
-            </div>
-            <p class="hp-exp-item__sub">{{ edu.org }}{% if edu.detail_html %} · {{ edu.detail_html }}{% endif %}</p>
-          </li>
-          {% endfor %}
-        </ul>
-      </div>
-
-      <div class="hp-exp-block">
-        <h3 class="hp-exp-block__title">Industry Internships</h3>
-        <ul class="hp-exp-list">
-          {% for intern in home.experience.internships %}
-          <li class="hp-exp-item">
-            <div class="hp-exp-item__top">
-              <strong>{{ intern.role }}</strong>
-              <span class="hp-exp-item__date">{{ intern.period }}</span>
-            </div>
-            <p class="hp-exp-item__sub">{{ intern.org }}{% if intern.detail_html %} · {{ intern.detail_html }}{% endif %}</p>
-          </li>
-          {% endfor %}
-        </ul>
-      </div>
-
-      <div class="hp-exp-block">
-        <h3 class="hp-exp-block__title">Honors &amp; Invited Talks</h3>
-        <ul class="hp-exp-list">
-          {% for h in home.experience.honors %}
-          <li class="hp-exp-item">
-            <p class="hp-exp-item__compact"><strong class="hp-exp-stage">{{ h.stage }}</strong> {{ h.items }}</p>
-          </li>
-          {% endfor %}
-          {% for talk in home.experience.talks %}
-          <li class="hp-exp-item">
-            <div class="hp-exp-item__top">
-              <strong>Invited Talk · {{ talk.venue }}</strong>
-              <span class="hp-exp-item__date">{{ talk.period }}</span>
-            </div>
-            <p class="hp-exp-item__sub">“{{ talk.title }}” · <a href="{{ talk.url }}" target="_blank" rel="noopener">Video</a></p>
-          </li>
-          {% endfor %}
-        </ul>
-      </div>
-
-      <div class="hp-exp-block" id="services-block">
-        <h3 class="hp-exp-block__title">Academic Service</h3>
-        <ul class="hp-exp-list">
-          {% for srv in home.experience.services %}
-          <li class="hp-exp-item">
-            <div class="hp-exp-item__top">
-              <strong>{{ srv.role }}</strong>
-              {% if srv.highlight %}<span class="hp-award-pill">{{ srv.detail }}</span>{% endif %}
-            </div>
+    <ul class="hp-rows">
+      {% for srv in home.experience.services %}
+      <li class="hp-row-item">
+        <span class="hp-row-item__badge" aria-hidden="true">{{ srv.badge }}</span>
+        <div class="hp-row-item__body hp-row-item__body--split">
+          <div class="hp-row-item__lead">
+            <strong class="hp-row-item__title">{{ srv.role }}</strong>
             {% unless srv.highlight %}
-            <p class="hp-exp-item__sub">Reviewer: {{ srv.detail }}</p>
+            <span class="hp-row-item__venue">· Reviewer: {{ srv.detail }}</span>
             {% endunless %}
-          </li>
-          {% endfor %}
-        </ul>
-      </div>
-    </div>
+          </div>
+          {% if srv.highlight %}
+          <span class="hp-award-pill">🏅 {{ srv.detail }}</span>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
   </section>
 
   <footer class="hp-colophon hp-reveal" aria-label="Contact and academic links">
